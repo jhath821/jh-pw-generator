@@ -29,8 +29,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/configure-pages@v5
+      # Keep v4: v5 uploads with a newer artifact format that deploy-pages@v5 couldn't find
+      # ("No artifacts named github-pages"). GitHub's own starter workflow pairs these the same way.
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: public
       - id: deployment
